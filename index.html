@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Private Cloud Notes</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="shell">
+    <section id="unlockView" class="unlock">
+      <div class="brand">
+        <div class="mark">PC</div>
+        <div>
+          <h1>Private Cloud</h1>
+          <p>An encrypted timeline for notes, links, drafts, and small files.</p>
+        </div>
+      </div>
+
+      <form id="unlockForm" class="unlock-form">
+        <label for="passphrase">Encryption key</label>
+        <div class="key-row">
+          <input id="passphrase" type="password" autocomplete="off" autocapitalize="none" spellcheck="false" required>
+        </div>
+        <button class="primary" type="submit">Open timeline</button>
+        <p id="unlockHint" class="hint">Your key stays in the browser and is only used to decrypt your data. The server never receives the raw key.</p>
+      </form>
+    </section>
+
+    <section id="appView" class="app hidden">
+      <header class="topbar">
+        <div>
+          <h1>Private Cloud</h1>
+          <p id="statusText">Encrypted vault is open</p>
+        </div>
+        <div class="actions">
+          <button id="exportBtn" class="icon-btn" title="Export backup">⇩</button>
+          <button id="lockBtn" class="icon-btn" title="Lock">⏻</button>
+        </div>
+      </header>
+
+      <div class="tools">
+        <input id="searchInput" type="search" placeholder="Search decrypted content..." autocomplete="off">
+        <button id="loadMoreBtn" type="button">Load more</button>
+      </div>
+
+      <div id="timeline" class="timeline" aria-live="polite"></div>
+
+      <form id="composeForm" class="composer">
+        <textarea id="noteInput" rows="3" placeholder="Save a note, link, draft, or quick thought..."></textarea>
+        <div class="compose-actions">
+          <input id="fileInput" type="file" multiple>
+          <button class="primary" type="submit">Save</button>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <template id="itemTemplate">
+    <article class="item">
+      <div class="item-meta"></div>
+      <div class="item-body"></div>
+      <div class="attachments"></div>
+    </article>
+  </template>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
